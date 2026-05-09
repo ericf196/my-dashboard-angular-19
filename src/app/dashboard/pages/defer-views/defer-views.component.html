@@ -1,0 +1,21 @@
+<app-title title="Defer Views" [withShadow]="true"></app-title>
+
+<section class="grid grid-cols-1">
+    @defer() {
+    <app-heavy-loaders-slow cssClass="bg-blue-500"></app-heavy-loaders-slow>
+    } @placeholder {
+    <p class="h-[600px] w-full from-gray-200 to-gray-400 bg-gradient-to-r animate-pulse">Loading...</p>
+    }
+
+    @defer(on idle) {
+    <app-heavy-loaders-slow cssClass="bg-green-500"></app-heavy-loaders-slow>
+    } @placeholder {
+    <p class="h-[600px] w-full from-gray-200 to-gray-400 bg-gradient-to-r animate-pulse">Loading...</p>
+    }
+
+    @defer(on viewport) {
+    <app-heavy-loaders-slow cssClass="bg-purple-500"></app-heavy-loaders-slow>
+    } @placeholder {
+    <p class="h-[600px] w-full from-gray-200 to-gray-400 bg-gradient-to-r animate-pulse">Loading...</p>
+    }
+</section>
